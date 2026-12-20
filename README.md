@@ -13,7 +13,8 @@ The user enters an origin, a destination, a departure date/time and a load weigh
 
 ## Live demo, code and walkthrough
 
-- Hosted app: _add link_
+- Hosted app: https://weather-aware-truck-routing-three-gules.vercel.app
+- Code: https://github.com/KhadijaAkbar79/weather-aware-truck-routing
 - Loom walkthrough: _add link_
 
 ## Tech stack
@@ -129,6 +130,8 @@ The `Dockerfile` builds the React app, then runs Django with gunicorn. WhiteNois
 docker build -t truck-routing .
 docker run -p 8000:8000 -e DJANGO_SECRET_KEY=change-me -e DJANGO_ALLOWED_HOSTS=localhost truck-routing
 ```
+The hosted demo runs on Vercel: `vercel.json` builds the React app as static files and runs the Django API as a Python function (`api/index.py`) under `/api/`.
+
 On Render, `render.yaml` sets everything up (free plan; the public hostname and `PORT` are picked up automatically). On other hosts set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
 
 ## Tests
