@@ -129,7 +129,7 @@ The `Dockerfile` builds the React app, then runs Django with gunicorn. WhiteNois
 docker build -t truck-routing .
 docker run -p 8000:8000 -e DJANGO_SECRET_KEY=change-me -e DJANGO_ALLOWED_HOSTS=localhost truck-routing
 ```
-On a host such as Railway or Render, set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS` (the app's domain); the platform's `PORT` is used automatically.
+On Render, `render.yaml` sets everything up (free plan; the public hostname and `PORT` are picked up automatically). On other hosts set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
 
 ## Tests
 `backend/routing/tests.py` covers:
