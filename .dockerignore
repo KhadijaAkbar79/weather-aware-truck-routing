@@ -1,0 +1,7 @@
+backend/.venv
+backend/staticfiles
+backend/live_check.py
+**/__pycache__
+frontend/node_modules
+frontend/dist
+.git

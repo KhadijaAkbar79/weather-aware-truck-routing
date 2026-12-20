@@ -123,6 +123,14 @@ npm run dev                   # proxies /api to http://127.0.0.1:8000
 | `CORS_ALLOWED_ORIGINS` | backend | `http://localhost:5173` |
 | `VITE_API_URL` | frontend build | empty (same origin / dev proxy) |
 
+### Production (one container)
+The `Dockerfile` builds the React app, then runs Django with gunicorn. WhiteNoise serves the built UI from the site root and the API stays under `/api/`, so the hosted app is one URL with no CORS setup.
+```bash
+docker build -t truck-routing .
+docker run -p 8000:8000 -e DJANGO_SECRET_KEY=change-me -e DJANGO_ALLOWED_HOSTS=localhost truck-routing
+```
+On a host such as Railway or Render, set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS` (the app's domain); the platform's `PORT` is used automatically.
+
 ## Tests
 `backend/routing/tests.py` covers:
 - every risk threshold, including exact boundary values
